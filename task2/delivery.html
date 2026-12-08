@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Доставка и оплата — Mafia Rekvizit</title>
+  <meta name="description" content="Способы доставки и оплаты реквизита для игры в мафию.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-magnifying-glass" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+    <symbol id="i-caret-down" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 9h12l-6 7z"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-cart-shopping" viewBox="0 0 24 24"><path d="M2 3h3l2.6 11.2a1 1 0 0 0 1 .8h9a1 1 0 0 0 1-.8L21 7H6"/><circle fill="currentColor" stroke="none" cx="9" cy="20" r="1.6"/><circle fill="currentColor" stroke="none" cx="17" cy="20" r="1.6"/></symbol>
+    <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M2.5 7h3.2c.4 3.6 2.2 6 3.8 6.4V7h3v3.6c1.5-.2 3-1.9 3.5-3.6h3c-.4 2.3-2.2 4.1-3.5 4.8 1.4.6 3.4 2.3 4 4.7h-3.3c-.6-1.8-2-3.1-3.7-3.3v3.3h-.5C7 16.5 3 12.8 2.5 7z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle fill="currentColor" stroke="none" cx="17.5" cy="6.5" r="1.2"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 4v6l5.2-3z"/></symbol>
+  </svg>
+
+  <!-- Шапка: логотип, поиск, телефон, вход -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html"><img src="img/logo.png" width="158" height="57" alt="Mafia Rekvizit — на главную"></a>
+      <form class="search" action="catalog.html" role="search">
+        <label class="visually-hidden" for="search">Поиск товаров</label>
+        <input id="search" type="search" name="q" placeholder="Поиск товаров">
+        <button type="submit" aria-label="Найти"><svg class="icon" aria-hidden="true"><use href="#i-magnifying-glass"></use></svg></button>
+      </form>
+      <div class="dropdown header__phone">
+        <button class="header__link dropdown__toggle" type="button">8 (064) 765-23-34 <svg class="icon" aria-hidden="true"><use href="#i-caret-down"></use></svg></button>
+        <ul class="dropdown__menu">
+          <li><a href="tel:80647652334">8 (064) 765-23-34 — заказы</a></li>
+          <li><a href="tel:80647652335">8 (064) 765-23-35 — поддержка</a></li>
+          <li class="dropdown__note">ежедневно, 10:00–22:00</li>
+          <li><a href="contacts.html#callback">Заказать звонок</a></li>
+        </ul>
+      </div>
+      <div class="dropdown header__login">
+        <button class="header__link dropdown__toggle" type="button"><span data-auth-label>Вход / Регистрация</span> <svg class="icon" aria-hidden="true"><use href="#i-caret-down"></use></svg></button>
+        <ul class="dropdown__menu dropdown__menu--right" data-auth-menu>
+          <li><a href="login.html">Вход</a></li>
+          <li><a href="register.html">Регистрация</a></li>
+        </ul>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-bars"></use></svg></button>
+    </div>
+  </header>
+
+  <!-- Красное меню + корзина -->
+  <nav class="menu" aria-label="Главное меню">
+    <div class="container menu__inner">
+      <ul class="menu__list">
+        <li><a href="catalog.html">Все товары</a></li>
+        <li><a href="catalog.html?sale=1">Скидки и акции</a></li>
+        <li><a href="about.html#mafia">О мафии</a></li>
+        <li><a href="delivery.html">Доставка и оплата</a></li>
+        <li><a href="about.html">О нас</a></li>
+        <li><a href="contacts.html">Контакты</a></li>
+      </ul>
+      <a class="cart" href="cart.html" aria-label="Корзина">
+        <span class="cart__icon"><svg class="icon" aria-hidden="true"><use href="#i-cart-shopping"></use></svg><span class="cart__count" data-cart-count>0</span></span>
+        <span class="cart__text"><small>Корзина</small><span data-cart-sum>0&nbsp;₽</span></span>
+      </a>
+    </div>
+  </nav>
+
+  <main class="container page">
+    <p class="breadcrumbs"><a href="index.html">Главная</a> » Доставка и оплата</p>
+    <h1 class="page-title">Доставка и оплата</h1>
+    <div class="info-grid">
+      <section class="info-card">
+        <h2>Курьером</h2>
+        <p>По Минску и&nbsp;областным центрам за&nbsp;1–2&nbsp;дня. Стоимость&nbsp;— 15&nbsp;₽, бесплатно при заказе от&nbsp;150&nbsp;₽.</p>
+      </section>
+      <section class="info-card">
+        <h2>В пункт выдачи</h2>
+        <p>Более 300 пунктов по&nbsp;стране, срок 2–4&nbsp;дня. Стоимость&nbsp;— 7&nbsp;₽.</p>
+      </section>
+      <section class="info-card">
+        <h2>Самовывоз</h2>
+        <p>Бесплатно из&nbsp;шоурума: Минск, ул.&nbsp;Притыцкого,&nbsp;29, ежедневно с&nbsp;10:00 до&nbsp;22:00.</p>
+      </section>
+      <section class="info-card">
+        <h2>Оплата</h2>
+        <p>Картой Visa и&nbsp;Mastercard на&nbsp;сайте, наличными или картой при получении, ЕРИП.</p>
+        <img src="img/payments.png" width="132" height="22" alt="Mastercard, Visa">
+      </section>
+    </div>
+    <p class="about__more"><a href="catalog.html">Перейти в каталог →</a></p>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer" id="footer">
+    <div class="container footer__inner">
+      <div class="footer__col footer__brand">
+        <a href="index.html"><img src="img/logo-footer.png" width="158" height="57" alt="Mafia Rekvizit"></a>
+        <p>Добро пожаловать в&nbsp;интернет&nbsp;— магазин реквизита для игры в&nbsp;мафию Mafia Rekvizit!</p>
+        <p>© Все права защищены 2019</p>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Каталог</h2>
+        <ul class="footer__list">
+          <li><a href="catalog.html?cat=nabory">Наборы для мафии</a></li>
+          <li><a href="catalog.html?cat=maski">Маски</a></li>
+          <li><a href="catalog.html?cat=nomerki">Номерки</a></li>
+          <li><a href="catalog.html?cat=karty">Карты</a></li>
+          <li><a href="catalog.html?cat=skaterti">Скатерти</a></li>
+          <li><a href="catalog.html?cat=tablichki">Таблички</a></li>
+          <li><a href="catalog.html?cat=suveniry">Сувениры</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2 class="footer__title">Сервис и поддержка</h2>
+        <ul class="footer__list">
+          <li><a href="about.html">О магазине</a></li>
+          <li><a href="delivery.html">Доставка и оплата</a></li>
+          <li><a href="catalog.html?sale=1">Скидки и акции</a></li>
+          <li><a href="account.html">Личный кабинет</a></li>
+          <li><a href="about.html#mafia">О мафии</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <a class="footer__title footer__big" href="tel:80647652334">8 (064) 765-23-34</a>
+        <p class="footer__hours">ежедневно, 10:00-22:00</p>
+        <a class="footer__title footer__big" href="mailto:shop@mafia-rekvizit.ru">shop@mafia-rekvizit.ru</a>
+        <div class="social">
+          <a href="https://vk.com/" aria-label="ВКонтакте"><svg class="icon" aria-hidden="true"><use href="#i-vk"></use></svg></a>
+          <a href="https://instagram.com/" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a href="https://youtube.com/" aria-label="YouTube"><svg class="icon" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer__col footer__subscribe">
+        <p class="footer__offer">Скидка 10% на&nbsp;первую покупку за&nbsp;подписку</p>
+        <form class="subscribe" action="#">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" required>
+          <button type="submit">Подписаться</button>
+        </form>
+        <p class="footer__note">Нажимая кнопку «Подписаться» вы соглашаетесь с&nbsp;<a href="about.html#privacy">Политикой конфиденциальности</a> сайта</p>
+        <img src="img/payments.png" width="132" height="22" alt="Принимаем Mastercard и Visa">
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
